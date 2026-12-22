@@ -9,12 +9,12 @@ const categorias = [
     { nome: "Blusas", href: "/categorias/blusas" },
 ]
 
-export function Header() {
+export function Header({sticky = true}: {sticky?: boolean}) {
     const quantidadeCarrinho = 0
 
     return (
-        <header className="sticky top-0 z-50 bg-background border-b">
-            <div className="flex max-w-7xl mx-auto px-4 h-16 flex justify-between items-center gap-6">
+        <header className={` ${sticky ? 'sticky' : ''} top-0 z-50 bg-background border-b pt-4`}>
+            <div className="flex max-w-7xl mx-auto px-4 h-16 justify-between items-center gap-6">
                 <Link href="/" className="shrink-0">
                     <Image
                         src="/Logomarca_vermelha_rosa.png"
