@@ -1,5 +1,6 @@
-import TabelaProduto from "@/components/produtos/adm-tabela-produto";
+import TabelaProduto from "@/components/produtos/admin/tabela-produto";
 import { Search } from "lucide-react";
+import Link from "next/link";
 export default function ProdutosPage() {
     return(
         <>
@@ -18,9 +19,11 @@ export default function ProdutosPage() {
                     <button className="bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 rounded-md transition-colors duration-300">
                         Filtrar Produtos
                     </button>
-                    <button className="bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 rounded-md transition-colors duration-300">
-                        Adicionar Produto
-                    </button>
+                    <Link href="/admin/produtos/create">
+                        <button className="bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 rounded-md transition-colors duration-300">
+                            Adicionar Produto
+                        </button>
+                    </Link>
                 </div>
             </div>
             <TabelaProduto />

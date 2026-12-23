@@ -1,5 +1,6 @@
 import Tabelacategoria from "@/components/categorias/adm-tabela-categoria";
 import { Search } from "lucide-react";
+import Link from "next/link";
 
 export default function CategoriasPage() {
     return(
@@ -15,9 +16,11 @@ export default function CategoriasPage() {
                         <Search className="size-4" />
                     </button>
                 </form>
-                <button className="bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 rounded-md transition-colors duration-300">
-                    Adicionar Categoria
-                </button>
+                <Link href={"/admin/categorias/create"}>
+                    <button className="bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 rounded-md transition-colors duration-300">
+                        Adicionar Categoria
+                    </button>
+                </Link>
             </div>
             <Tabelacategoria />
         </>

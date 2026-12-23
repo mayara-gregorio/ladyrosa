@@ -7,7 +7,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import {getProdutos} from "@/lib/data/produtos"
-import { LinhaProduto } from "./adm-linha-produto"
+import { LinhaProduto } from "./linha-produto"
 
 export default async function TabelaProduto() {
     const produtos = await getProdutos()

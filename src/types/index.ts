@@ -34,3 +34,8 @@ export type ProdutoDetalhe = {
     images: string[]
     reviews: Avaliacao[]
 }
+
+export type EstadoFormProduto = {
+    erro?: string
+    campos?: Record<string, string>
+}

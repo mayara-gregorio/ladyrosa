@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
@@ -25,30 +26,33 @@ import {
 
 import { Input } from "@/components/ui/input";
 
-const registerSchema = z.object({
-  name: z
-    .string()
-    .min(2, "O nome deve ter pelo menos 2 caracteres."),
-  email: z
-    .string()
-    .email("Digite um e-mail válido."),
-
-  password: z
-    .string()
-    .min(6, "A senha deve ter pelo menos 6 caracteres."),
-
-  confirmPassword: z
-    .string()
-    .min(6, "A senha deve ter pelo menos 6 caracteres.")
-});
+const registerSchema = z
+  .object({
+    name: z.string().min(1, "Informe seu nome"),
+    email: z.string().email("E-mail inválido"),
+    password: z.string().min(6, "Mínimo de 6 caracteres"),
+    confirmPassword: z.string(),
+  })
+  .refine(data => data.password === data.confirmPassword, {
+    message: "As senhas não coincidem.",
+    path: ["confirmPassword"],
+  });
 
 type RegisterFormData = z.infer<typeof registerSchema>;
+
+const mensagensErro: Record<string, string> = {
+  user_already_exists: "Já existe uma conta com este e-mail.",
+  email_exists: "Já existe uma conta com este e-mail.",
+  weak_password: "Senha muito fraca. Use uma senha mais forte.",
+  over_email_send_rate_limit: "Muitas tentativas. Aguarde alguns minutos e tente de novo.",
+};
 
 export function RegisterForm() {
   const router = useRouter();
   const supabase = createClient();
 
   const [error, setError] = useState<string | null>(null);
+  const [confirmarEmail, setConfirmarEmail] = useState(false);
 
   const form = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
@@ -60,45 +64,52 @@ export function RegisterForm() {
     },
   });
 
-  if (form.watch("password") !== form.watch("confirmPassword")) {
-    form.setError("confirmPassword", {
-      type: "manual",
-      message: "As senhas não coincidem.",
-    });
-  }
-
   async function onSubmit(data: RegisterFormData) {
-
-    if (data.password !== data.confirmPassword) {
-      setError("As senhas não coincidem.");
-      return;
-    }
-
     setError(null);
 
-    const { error } = await supabase.auth.signUp({
+    const { data: resultado, error } = await supabase.auth.signUp({
       email: data.email,
       password: data.password,
       options: {
         data: {
           name: data.name,
-        }
-      }
+        },
+      },
     });
 
     if (error) {
-      setError("Erro ao criar a conta. Tente novamente.");
+      setError(mensagensErro[error.code ?? ""] ?? "Erro ao criar a conta. Tente novamente.");
       return;
     }
 
-    router.push("/entrar");
+    if (!resultado.session) {
+      setConfirmarEmail(true);
+      return;
+    }
+
+    router.push("/");
     router.refresh();
+  }
+
+  if (confirmarEmail) {
+    return (
+      <Card className="w-full max-w-md">
+        <CardContent className="space-y-4 text-center py-6">
+          <p className="text-lg font-medium">Confira seu e-mail</p>
+          <p className="text-sm text-muted-foreground">
+            Enviamos um link de confirmação para {form.getValues("email")}. Clique nele para ativar sua conta.
+          </p>
+          <Link href="/entrar" className="font-medium text-primary hover:underline">
+            Ir para o login
+          </Link>
+        </CardContent>
+      </Card>
+    );
   }
 
   return (
     <Card className="w-full max-w-md">
       <CardHeader>
-
         <CardDescription>
           Crie uma nova conta.
         </CardDescription>
@@ -107,7 +118,6 @@ export function RegisterForm() {
       <CardContent>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <FieldGroup>
-
             <Controller
               name="name"
               control={form.control}
@@ -122,6 +132,7 @@ export function RegisterForm() {
                     id="name"
                     type="text"
                     placeholder="Seu nome completo"
+                    autoComplete="name"
                     aria-invalid={fieldState.invalid}
                   />
 
@@ -171,7 +182,7 @@ export function RegisterForm() {
                     id="password"
                     type="password"
                     placeholder="••••••••"
-                    autoComplete="current-password"
+                    autoComplete="new-password"
                     aria-invalid={fieldState.invalid}
                   />
 
@@ -188,7 +199,7 @@ export function RegisterForm() {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="confirmPassword">
-                    Confirmar Senha
+                    Confirmar senha
                   </FieldLabel>
 
                   <Input
@@ -196,7 +207,7 @@ export function RegisterForm() {
                     id="confirmPassword"
                     type="password"
                     placeholder="••••••••"
-                    autoComplete="current-password"
+                    autoComplete="new-password"
                     aria-invalid={fieldState.invalid}
                   />
 
@@ -222,14 +233,12 @@ export function RegisterForm() {
                 ? "Criando conta..."
                 : "Criar conta"}
             </Button>
+
             <p className="text-center text-sm text-muted-foreground">
-                Já possui uma conta?{" "}
-                <a
-                    href="/entrar"
-                    className="font-medium text-primary hover:underline"
-                >
-                    Entrar
-                </a>
+              Já possui uma conta?{" "}
+              <Link href="/entrar" className="font-medium text-primary hover:underline">
+                Entrar
+              </Link>
             </p>
           </FieldGroup>
         </form>

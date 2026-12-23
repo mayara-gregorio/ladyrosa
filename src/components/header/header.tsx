@@ -35,7 +35,6 @@ export function Header() {
                         alt="Lady Rosa"
                         width={150}
                         height={50}
-                        priority
                     />
                 </Link>
 
@@ -65,7 +64,7 @@ export function Header() {
                     )}
 
                     {mostrarFavoritos && (
-                        <Link href="/conta/favoritos" className="hover:text-primary">
+                        <Link href="/favoritos" className="hover:text-primary">
                             <Heart className="size-5" />
                         </Link>
                     )}

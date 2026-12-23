@@ -1,6 +1,6 @@
 import { Product } from "@/types"
 import  Link  from "next/link"
-import { TableCell, TableRow } from "../ui/table"
+import { TableCell, TableRow } from "../../ui/table"
 import Imagem from "next/image"
 import { SquarePen, Trash } from "lucide-react"
 
