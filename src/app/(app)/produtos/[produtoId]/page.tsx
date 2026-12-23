@@ -2,7 +2,7 @@ import { Suspense } from "react"
 import { RotateCcw, ShieldCheck, Star, Truck } from "lucide-react"
 import { Galeria } from "@/components/produtos/galeria"
 import { Compra } from "@/components/produtos/compra"
-import { getProduto } from "@/lib/data/produtos"
+import { getProduto } from "@/lib/data/produto"
 import { formatar } from "@/lib/formatar/formatar"
 import { Header } from "@/components/header/header"
 

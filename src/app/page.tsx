@@ -1,16 +1,9 @@
 import { Header } from "@/components/header/header"
 import { CardProduto } from "@/components/produtos/card-produto"
-import { Product } from "@/types"
-
-async function getProducts() {
-    "use cache"
-    const res = await fetch("https://dummyjson.com/products")
-    const data = await res.json()
-    return data.products as Product[]
-}
+import { getProdutos } from "@/lib/data/produtos"
 
 export  default async function DashboardPage() {
-    const products = await getProducts()
+    const products = await getProdutos()
 
     return(
         <>

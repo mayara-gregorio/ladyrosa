@@ -1,7 +1,6 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -12,6 +11,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
-};
+  images: {
+    remotePatterns: [new URL("https://cdn.dummyjson.com/product-images/**")],
+  },
+}
 
-export default nextConfig;
+export default nextConfig

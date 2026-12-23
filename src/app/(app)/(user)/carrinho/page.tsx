@@ -2,7 +2,7 @@ import { Suspense } from "react"
 import Link from "next/link"
 import { ShoppingBag } from "lucide-react"
 import { getCarrinho } from "@/lib/data/carrinho"
-import { getProduto } from "@/lib/data/produtos"
+import { getProduto } from "@/lib/data/produto"
 import { formatar } from "@/lib/formatar/formatar"
 import { ControleItem } from "@/components/carrinho/controle-item"
 
