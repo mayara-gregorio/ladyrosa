@@ -1,10 +1,30 @@
 "use client"
-import { useState } from "react"
-import { Minus, Plus, ShoppingBag } from "lucide-react"
+import { useState, useTransition } from "react"
+import { useRouter } from "next/navigation"
+import { Check, Minus, Plus, ShoppingBag } from "lucide-react"
+import { adicionarAoCarrinho } from "@/actions/carrinho"
 
-export function Compra({ estoque }: { estoque: number }) {
+export function Compra({ produtoId, estoque }: { produtoId: number; estoque: number }) {
     const [quantidade, setQuantidade] = useState(1)
+    const [adicionado, setAdicionado] = useState(false)
+    const [pendente, startTransition] = useTransition()
+    const router = useRouter()
     const esgotado = estoque === 0
+
+    function adicionar() {
+        startTransition(async () => {
+            await adicionarAoCarrinho(produtoId, quantidade)
+            setAdicionado(true)
+            setTimeout(() => setAdicionado(false), 2000)
+        })
+    }
+
+    function comprarAgora() {
+        startTransition(async () => {
+            await adicionarAoCarrinho(produtoId, quantidade)
+            router.push("/carrinho")
+        })
+    }
 
     return (
         <div className="space-y-5">
@@ -34,14 +54,16 @@ export function Compra({ estoque }: { estoque: number }) {
 
             <div className="flex flex-col sm:flex-row gap-3">
                 <button
-                    disabled={esgotado}
+                    onClick={adicionar}
+                    disabled={esgotado || pendente}
                     className="flex-1 h-12 rounded-md border border-primary text-primary bg-secondary/40 hover:bg-secondary flex items-center justify-center gap-2 disabled:opacity-40"
                 >
-                    <ShoppingBag className="size-5" />
-                    Adicionar ao carrinho
+                    {adicionado ? <Check className="size-5" /> : <ShoppingBag className="size-5" />}
+                    {adicionado ? "Adicionado!" : "Adicionar ao carrinho"}
                 </button>
                 <button
-                    disabled={esgotado}
+                    onClick={comprarAgora}
+                    disabled={esgotado || pendente}
                     className="flex-1 h-12 rounded-md bg-primary text-primary-foreground hover:opacity-90 disabled:opacity-40"
                 >
                     Comprar agora

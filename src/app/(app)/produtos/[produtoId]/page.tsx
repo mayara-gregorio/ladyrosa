@@ -1,45 +1,11 @@
 import { Suspense } from "react"
 import { RotateCcw, ShieldCheck, Star, Truck } from "lucide-react"
-import { Galeria } from "@/components/galeria/galeria"
-import { Compra } from "@/components/compra/compra"
+import { Galeria } from "@/components/produtos/galeria"
+import { Compra } from "@/components/produtos/compra"
+import { getProduto } from "@/lib/data/produtos"
+import { formatar } from "@/lib/formatar/formatar"
 import { Header } from "@/components/header/header"
 
-type Avaliacao = {
-    rating: number
-    comment: string
-    date: string
-    reviewerName: string
-}
-
-type ProdutoDetalhe = {
-    id: number
-    title: string
-    description: string
-    price: number
-    discountPercentage: number
-    rating: number
-    stock: number
-    brand?: string
-    category: string
-    sku: string
-    weight: number
-    dimensions: { width: number; height: number; depth: number }
-    warrantyInformation: string
-    shippingInformation: string
-    returnPolicy: string
-    images: string[]
-    reviews: Avaliacao[]
-}
-
-async function getProduto(id: string) {
-    "use cache"
-    const res = await fetch(`https://dummyjson.com/products/${id}`)
-    return (await res.json()) as ProdutoDetalhe
-}
-
-function formatar(valor: number) {
-    return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
-}
 
 function Estrelas({ nota }: { nota: number }) {
     return (
@@ -77,8 +43,8 @@ async function Produto({ params }: { params: Promise<{ produtoId: string }> }) {
     ]
 
     return (
-        <>
-            <Header sticky={false} />
+            <>
+            <Header/>
             <main className="max-w-6xl mx-auto p-4 space-y-4">
                 <section className="bg-card border rounded-lg p-4 md:p-6 grid md:grid-cols-2 gap-8">
                     <Galeria imagens={produto.images} titulo={produto.title} />
@@ -116,7 +82,7 @@ async function Produto({ params }: { params: Promise<{ produtoId: string }> }) {
                             </li>
                         </ul>
 
-                        <Compra estoque={produto.stock} />
+                        <Compra produtoId={produto.id} estoque={produto.stock} />
                     </div>
                 </section>
 

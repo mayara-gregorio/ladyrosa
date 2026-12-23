@@ -91,7 +91,7 @@ export function RegisterForm() {
       return;
     }
 
-    router.push("/login");
+    router.push("/entrar");
     router.refresh();
   }
 
@@ -225,10 +225,10 @@ export function RegisterForm() {
             <p className="text-center text-sm text-muted-foreground">
                 Já possui uma conta?{" "}
                 <a
-                    href="/login"
+                    href="/entrar"
                     className="font-medium text-primary hover:underline"
                 >
-                    Fazer login
+                    Entrar
                 </a>
             </p>
           </FieldGroup>

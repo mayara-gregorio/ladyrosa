@@ -149,7 +149,7 @@ export function LoginForm() {
             <p className="text-center text-sm text-muted-foreground">
                 Ainda não possui uma conta?{" "}
                 <a
-                    href="/register"
+                    href="/cadastro"
                     className="font-medium text-primary hover:underline"
                 >
                     Criar conta

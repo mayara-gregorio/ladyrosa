@@ -1,7 +1,5 @@
+import { redirect } from "next/navigation"
+
 export default  function ProdutosPage() {
-    return(
-        <>
-            <h1>Produtos</h1>
-        </>
-    )
+    return redirect("/")
 }
